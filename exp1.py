@@ -1,0 +1,68 @@
+# Simple Library Management System in Python
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+        print("Book added successfully!")
+
+    def display_books(self):
+        if not self.books:
+            print("No books available.")
+        else:
+            print("\nAvailable Books:")
+            for i, book in enumerate(self.books, start=1):
+                print(f"{i}. {book}")
+
+    def issue_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print("Book issued successfully!")
+        else:
+            print("Book not available.")
+
+    def return_book(self, book):
+        self.books.append(book)
+        print("Book returned successfully!")
+
+
+def main():
+    library = Library()
+
+    while True:
+        print("\n===== Library Management System =====")
+        print("1. Add Book")
+        print("2. Display Books")
+        print("3. Issue Book")
+        print("4. Return Book")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            book = input("Enter book name: ")
+            library.add_book(book)
+
+        elif choice == "2":
+            library.display_books()
+
+        elif choice == "3":
+            book = input("Enter book name to issue: ")
+            library.issue_book(book)
+
+        elif choice == "4":
+            book = input("Enter book name to return: ")
+            library.return_book(book)
+
+        elif choice == "5":
+            print("Thank you! Exiting...")
+            break
+
+        else:
+            print("Invalid choice. Try again.")
+
+
+if __name__ == "__main__":
+    main()
